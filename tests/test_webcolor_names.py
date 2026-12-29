@@ -1,4 +1,4 @@
-"""Run: python -m unittest discover -s tests (with any webcolors >= 1.13 installed)."""
+"""Run: python -m unittest discover -s tests (with any supported webcolors installed: >= 1.13, not 24.6.x or 24.7.x)."""
 import os
 import sys
 import unittest
