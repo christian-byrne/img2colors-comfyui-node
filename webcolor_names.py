@@ -10,7 +10,8 @@ _SPECS = ("CSS2", "CSS21", "CSS3", "HTML4")
 def webcolor_hex_to_names() -> Dict[str, str]:
     """Merged {"#rrggbb": name} for every naming system; later systems win, as before.
 
-    webcolors 24.6 removed the *_HEX_TO_NAMES dicts in favor of names(spec), so
+    webcolors 24.6 removed the *_HEX_TO_NAMES dicts and 24.8 added names(spec)
+    (24.6-24.7 have neither and are excluded in requirements), so
     build the same mapping from whichever API the installed version has.
     """
     merged: Dict[str, str] = {}
