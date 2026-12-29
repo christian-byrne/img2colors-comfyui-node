@@ -13,6 +13,8 @@ from sklearn.cluster import KMeans
 
 from typing import Tuple, List, Dict, Any, Optional
 
+from .webcolor_names import webcolor_hex_to_names
+
 
 class Img2ColorNode:
     @classmethod
@@ -130,14 +132,7 @@ class Img2ColorNode:
         num_colors = max(1, num_colors)
         self.num_iterations = int(512 * (accuracy / 100))
         self.algorithm = k_means_algorithm
-        self.webcolor_dict = {}
-        for color_dict in [
-            webcolors.CSS2_HEX_TO_NAMES,
-            webcolors.CSS21_HEX_TO_NAMES,
-            webcolors.CSS3_HEX_TO_NAMES,
-            webcolors.HTML4_HEX_TO_NAMES,
-        ]:
-            self.webcolor_dict.update(color_dict)
+        self.webcolor_dict = webcolor_hex_to_names()
 
         original_colors = self.interrogate_colors(
             input_image, num_colors, self.try_get_seed(extra_pnginfo)

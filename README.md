@@ -12,7 +12,7 @@
 
 - colornamer==0.2.3
 - scikit_learn>=1.4.0
-- webcolors==1.13
+- webcolors>=1.13, excluding 24.6.x and 24.7.x
 
 ## Installation
 
